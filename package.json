@@ -1,0 +1,52 @@
+{
+  "name": "plumb",
+  "version": "0.1.0",
+  "private": true,
+  "description": "One workspace for charts, markets, derivatives and portfolio.",
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "pnpm --parallel --filter @plumb/server --filter @plumb/web dev",
+    "dev:web": "pnpm --filter @plumb/web dev",
+    "build": "pnpm --filter @plumb/web build",
+    "build:demo": "pnpm --filter @plumb/web build:demo",
+    "start": "pnpm --filter @plumb/server start",
+    "role": "pnpm --filter @plumb/server role",
+    "icons": "node scripts/icons.mjs",
+    "typecheck": "pnpm -r typecheck && tsc -p e2e/tsconfig.json",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "e2e": "playwright test",
+    "perf": "node e2e/performance.ts",
+    "check:live": "node e2e/exchanges.ts",
+    "check": "pnpm lint && pnpm typecheck && pnpm test"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@biomejs/biome": "2.6.11",
+    "@playwright/test": "1.63.0",
+    "@plumb/core": "workspace:*",
+    "@plumb/feeds": "workspace:*",
+    "@types/node": "^22.0.0",
+    "@types/ws": "8.18.2",
+    "typescript": "7.1.2",
+    "vite": "8.4.4",
+    "vitest": "5.1.2",
+    "ws": "8.23.4"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "@biomejs/biome"
+    ],
+    "overrides": {
+      "@esbuild-kit/core-utils>esbuild": "^0.25.0"
+    }
+  }
+}

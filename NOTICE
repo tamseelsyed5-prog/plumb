@@ -1,0 +1,22 @@
+Plumb is free software under the GNU Affero General Public License, version 3. See LICENSE.
+
+It contains the work of others. Two of them ask for more than a copy of their license:
+
+Vela
+Copyright (c) 2026 LuxAlgo
+https://velacharts.dev
+Apache License 2.0
+
+  This product includes the Vela charting library, developed by LuxAlgo.
+
+  Every page that shows one of its charts has to show a visible attribution to Vela. The mark in the corner of
+  the chart does that. It may only be switched off where the name "Vela" and a link to its project page stand
+  elsewhere on the same page.
+
+Archivo
+Copyright 2020 The Archivo Project Authors (https://github.com/Omnibus-Type/Archivo)
+SIL Open Font License 1.1, in apps/web/src/assets/archivo-LICENSE.txt
+
+  The font file in this project holds fewer characters and weights than the original.
+
+Every build writes the licenses of everything in the web app to licenses.txt, which the Settings page links to.

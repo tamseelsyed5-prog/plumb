@@ -1,0 +1,103 @@
+@import "tailwindcss";
+@import "./tokens.css";
+@import "./base.css";
+
+@theme {
+  --font-sans: "Archivo", "Archivo Fallback", system-ui, sans-serif;
+  --breakpoint-xs: 26rem;
+
+  --text-2xs: 0.6875rem;
+  --text-2xs--line-height: 1rem;
+  --text-xs: 0.75rem;
+  --text-xs--line-height: 1rem;
+  --text-sm: 0.8125rem;
+  --text-sm--line-height: 1.25rem;
+  --text-base: 0.875rem;
+  --text-base--line-height: 1.375rem;
+  --text-lg: 1rem;
+  --text-lg--line-height: 1.5rem;
+  --text-xl: 1.25rem;
+  --text-xl--line-height: 1.625rem;
+  --text-2xl: 1.625rem;
+  --text-2xl--line-height: 1.95rem;
+  --text-3xl: 2.125rem;
+  --text-3xl--line-height: 2.4rem;
+
+  --radius-sm: 3px;
+  --radius-md: 5px;
+  --radius-lg: 8px;
+
+  --ease-settle: cubic-bezier(0.22, 0.9, 0.32, 1);
+}
+
+@theme inline {
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  /* Not "base": `text-base` already names a font size. */
+  --color-paper: var(--base);
+  --color-s1: var(--s1);
+  --color-s2: var(--s2);
+  --color-s3: var(--s3);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-up: var(--up);
+  --color-down: var(--down);
+  --color-up-wash: var(--up-wash);
+  --color-down-wash: var(--down-wash);
+  --color-focus: var(--focus);
+  --color-warn: var(--warn);
+  --color-scrim: var(--scrim);
+  --shadow-float: var(--float);
+}
+
+/* Condensed tabular figures for anything that sits in a column. */
+@utility num {
+  font-variant-numeric: tabular-nums;
+  font-stretch: 90%;
+}
+/* Headlines run wide. Nothing else does. */
+@utility wide {
+  font-stretch: 110%;
+}
+@utility narrow {
+  font-stretch: 88%;
+}
+@utility scroll-hidden {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+/* A touch target of at least 40px without growing the visible control. */
+@utility hit {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 50%;
+    width: max(100%, 2.5rem);
+    height: max(100%, 2.5rem);
+    translate: -50% -50%;
+  }
+}
+/* Marks the row under the pointer. The mark reaches a little beyond the text, which stays where it is. */
+@utility row-lit {
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      background: var(--s2);
+      box-shadow:
+        -0.5rem 0 var(--s2),
+        0.5rem 0 var(--s2);
+    }
+  }
+}
+@utility pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+@custom-variant coarse (@media (pointer: coarse));
+@custom-variant hoverable (@media (hover: hover) and (pointer: fine));

@@ -1,0 +1,137 @@
+/*
+ * The interface itself has no hue. Color always means data:
+ *   up / down   direction
+ *   depth       magnitude, one blue ramp
+ *   venue       which exchange
+ * Every pair was checked for contrast and for color-blind separation. See docs/design-system.md.
+ */
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --base: #0f1011;
+  --s1: #151617;
+  --s2: #1c1e1f;
+  --s3: #26282a;
+  --line: #2a2c2e;
+  --line-strong: #3b3e41;
+  --ink: #eceded;
+  --ink-2: #a3a7aa;
+  --ink-3: #82878b;
+  --up: #3fcfa9;
+  --down: #ef4f48;
+  --warn: #e0a83a;
+  --focus: #4a9bf0;
+  --scrim: rgb(0 0 0 / 0.6);
+  --float: 0 0 0 1px var(--line-strong), 0 12px 32px -8px rgb(0 0 0 / 0.7);
+
+  --depth-1: #10243b;
+  --depth-2: #1a5a96;
+  --depth-3: #2f82cf;
+  --depth-4: #6cb0f0;
+  --depth-5: #b5daff;
+  /* Three ordered steps, for parts such as leverage tiers. */
+  --tier-1: #1a5a96;
+  --tier-2: #3f8fdb;
+  --tier-3: #b5daff;
+
+  --venue-binance: #d28e05;
+  --venue-bybit: #9887ef;
+  --venue-okx: #e76624;
+  --venue-hyperliquid: #00a888;
+  --venue-coinbase: #338ced;
+  --venue-other: #e24d8b;
+
+  --tile-up: #12735a;
+  --tile-down: #a8332e;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --base: #ffffff;
+  --s1: #ffffff;
+  --s2: #f3f4f4;
+  --s3: #e8eaea;
+  --line: #e0e2e3;
+  --line-strong: #c3c7c9;
+  --ink: #111213;
+  --ink-2: #54595d;
+  --ink-3: #666c70;
+  --up: #057548;
+  --down: #c32424;
+  --warn: #9a6500;
+  --focus: #1f6fd0;
+  --scrim: rgb(17 18 19 / 0.35);
+  --float: 0 0 0 1px var(--line-strong), 0 12px 32px -12px rgb(17 18 19 / 0.28);
+
+  --depth-1: #d9eafb;
+  --depth-2: #7db4ea;
+  --depth-3: #3f8bd8;
+  --depth-4: #1c62ad;
+  --depth-5: #0d3a6c;
+  --tier-1: #7db4ea;
+  --tier-2: #2f78c4;
+  --tier-3: #0d3a6c;
+
+  --venue-binance: #c98a00;
+  --venue-bybit: #6a4ce2;
+  --venue-okx: #ea6a26;
+  --venue-hyperliquid: #00a283;
+  --venue-coinbase: #257de0;
+  --venue-other: #e0669a;
+
+  --tile-up: #7cc9a6;
+  --tile-down: #f0908a;
+}
+
+/* Blue and orange stay apart for every common form of color blindness. */
+[data-theme="dark"][data-price="accessible"] {
+  --up: #3f8fee;
+  --down: #ec7a2c;
+  --tile-up: #1f5fae;
+  --tile-down: #a34c12;
+}
+[data-theme="light"][data-price="accessible"] {
+  --up: #1c65bf;
+  --down: #a9480a;
+  --tile-up: #8dbcf0;
+  --tile-down: #f2a96f;
+}
+/* Red for gains, as in China, Japan, Korea and Taiwan. */
+[data-theme="dark"][data-price="east-asia"] {
+  --up: #ef4f48;
+  --down: #3fcfa9;
+  --tile-up: #a8332e;
+  --tile-down: #12735a;
+}
+[data-theme="light"][data-price="east-asia"] {
+  --up: #c32424;
+  --down: #057548;
+  --tile-up: #f0908a;
+  --tile-down: #7cc9a6;
+}
+
+:root {
+  /* Behind rows. Text in the same color has to stay readable on it, which sets the limit. */
+  --wash: 12%;
+  --up-wash: color-mix(in srgb, var(--up) var(--wash), transparent);
+  --down-wash: color-mix(in srgb, var(--down) var(--wash), transparent);
+  --rail: 72px;
+  /* With the strip that a phone's status bar or camera takes, where the page reaches under it. */
+  --bar: calc(44px + env(safe-area-inset-top, 0px));
+  --dock: 0px;
+  --gutter: 16px;
+}
+[data-theme="light"] {
+  --wash: 10%;
+}
+@media (min-width: 1024px) {
+  :root {
+    --gutter: 24px;
+  }
+}
+@media (max-width: 1023px) {
+  :root {
+    --bar: calc(48px + env(safe-area-inset-top, 0px));
+    --dock: 54px;
+  }
+}

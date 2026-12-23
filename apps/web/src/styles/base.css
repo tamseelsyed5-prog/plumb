@@ -1,0 +1,263 @@
+/* The file holds only these weights and widths, which halves its size. See docs/design-system.md to change them. */
+@font-face {
+  font-family: "Archivo";
+  src: url("../assets/archivo-latin.woff2") format("woff2");
+  font-weight: 400 600;
+  font-stretch: 75% 110%;
+  font-display: swap;
+}
+/* Same line lengths and heights as Archivo, so nothing moves when the real font arrives. */
+@font-face {
+  font-family: "Archivo Fallback";
+  src: local("Arial"), local("Liberation Sans"), local("Roboto");
+  size-adjust: 102.4%;
+  ascent-override: 85.7%;
+  descent-override: 20.5%;
+  line-gap-override: 0%;
+}
+
+@layer base {
+  html {
+    background: var(--base);
+    color: var(--ink);
+    font-size: 100%;
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    font-size: var(--text-base);
+    line-height: var(--text-base--line-height);
+    font-weight: 430;
+    font-synthesis: none;
+    -webkit-font-smoothing: antialiased;
+    overscroll-behavior-y: none;
+  }
+  /* Beside the camera, when a phone is held sideways. Not on the body: an open dialog takes its padding away. */
+  #root {
+    padding-inline: env(safe-area-inset-left, 0px) env(safe-area-inset-right, 0px);
+  }
+  [data-theme="light"] body {
+    font-weight: 450;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-weight: 600;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  *,
+  ::before,
+  ::after {
+    border-color: var(--line);
+  }
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+  ::selection {
+    background: color-mix(in srgb, var(--focus) 35%, transparent);
+  }
+  button,
+  [role="button"],
+  select,
+  summary {
+    cursor: pointer;
+  }
+  :disabled {
+    cursor: not-allowed;
+  }
+  ::placeholder {
+    color: var(--ink-3);
+    opacity: 1;
+  }
+  /* iOS zooms into anything smaller than 16px on focus. */
+  @media (pointer: coarse) {
+    input,
+    select,
+    textarea {
+      font-size: 16px !important;
+    }
+  }
+  * {
+    scrollbar-color: var(--line-strong) transparent;
+    scrollbar-width: thin;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Live figures tint for a moment when they change. */
+.tick {
+  transition: color 900ms ease-out;
+}
+.tick[data-move="up"] {
+  color: var(--up);
+  transition: none;
+}
+.tick[data-move="down"] {
+  color: var(--down);
+  transition: none;
+}
+
+/* A plumb bob settling: the wait indicator. */
+@keyframes plumb-swing {
+  0% {
+    rotate: 26deg;
+  }
+  50% {
+    rotate: -26deg;
+  }
+  100% {
+    rotate: 26deg;
+  }
+}
+.plumb-swing {
+  transform-origin: 50% 0;
+  animation: plumb-swing 1.5s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+}
+
+/* The app's frame before its code has arrived: the same lines in the same places, so nothing moves. */
+.boot {
+  display: grid;
+  place-items: center;
+  height: calc(60dvh + var(--bar));
+  padding-top: var(--bar);
+}
+.boot::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: var(--bar);
+  border-bottom: 1px solid var(--line);
+}
+.boot::after {
+  content: "";
+  position: fixed;
+  inset: auto 0 0;
+  height: calc(var(--dock) + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line);
+}
+@media (min-width: 1024px) {
+  .boot {
+    padding-left: var(--rail);
+  }
+  .boot::before {
+    left: var(--rail);
+  }
+  .boot::after {
+    inset: 0 auto 0 0;
+    width: var(--rail);
+    height: auto;
+    border: solid var(--line);
+    border-width: 0 1px 0 0;
+  }
+}
+
+@keyframes sheen {
+  to {
+    background-position: -200% 0;
+  }
+}
+.skeleton {
+  border-radius: var(--radius-sm);
+  background: linear-gradient(90deg, var(--s2) 25%, var(--s3) 50%, var(--s2) 75%) 0 0 / 200% 100%;
+  animation: sheen 1.8s linear infinite;
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.98) translateY(-2px);
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes sheet-in {
+  from {
+    transform: translateY(100%);
+  }
+}
+@keyframes sheet-out {
+  to {
+    transform: translateY(100%);
+  }
+}
+.pop[data-state="open"],
+.pop[data-state="delayed-open"] {
+  animation: pop-in 120ms var(--ease-settle);
+}
+.fade[data-state="open"] {
+  animation: fade-in 140ms ease-out;
+}
+.fade[data-state="closed"] {
+  animation: fade-out 120ms ease-in;
+}
+.sheet[data-state="open"] {
+  animation: sheet-in 260ms var(--ease-settle);
+}
+.sheet[data-state="closed"] {
+  animation: sheet-out 180ms ease-in;
+}
+
+/* A dialog grows from the middle on wide screens and slides up from the edge on phones. */
+@media (min-width: 640px) {
+  .dialog[data-state="open"] {
+    animation: pop-in 140ms var(--ease-settle);
+  }
+  .dialog[data-state="closed"] {
+    animation: fade-out 100ms ease-in;
+  }
+}
+@media (max-width: 639px) {
+  .dialog[data-state="open"] {
+    animation: sheet-in 260ms var(--ease-settle);
+  }
+  .dialog[data-state="closed"] {
+    animation: sheet-out 180ms ease-in;
+  }
+}
+
+/* The chart engine takes its bar for the last thing on the screen. The page leaves that space free itself. */
+.vela-mobilebar {
+  padding-bottom: 4px;
+}
+/* The drawing tools scroll in a short window. A scrollbar would be half as wide as they are. */
+.vela-dtb {
+  scrollbar-width: none;
+}
+
+/*
+ * The chart engine's search has tabs for stocks, currencies and more. Every market here is crypto. They still
+ * take up their width, because the dialog gets its own from them.
+ */
+.vela-sp-tabs,
+.vela-cp-tabs {
+  visibility: hidden;
+  height: 0;
+  margin-block: 0.25rem 0;
+  padding-block: 0;
+  border: 0;
+  overflow: hidden;
+}

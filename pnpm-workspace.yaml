@@ -1,0 +1,5 @@
+packages:
+  - packages/*
+  - apps/*
+# A hijacked release is usually found and pulled within days. Wait three (in minutes) before using a new one.
+minimumReleaseAge: 4320

@@ -1,0 +1,35 @@
+{
+  "name": "@plumb/server",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "AGPL-3.0-only",
+  "scripts": {
+    "dev": "node --watch src/dev.ts",
+    "start": "node --env-file-if-exists=../../.env src/main.ts",
+    "role": "node --env-file-if-exists=../../.env src/cli.ts role",
+    "db:generate": "drizzle-kit generate",
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "0.6.3",
+    "@hono/node-server": "2.1.13",
+    "@plumb/access": "workspace:*",
+    "@plumb/core": "workspace:*",
+    "@plumb/feeds": "workspace:*",
+    "better-auth": "1.7.31",
+    "drizzle-orm": "0.45.4",
+    "fast-xml-parser": "5.12.1",
+    "hono": "5.0.3",
+    "nodemailer": "10.6.8",
+    "pg": "8.23.1",
+    "web-push": "4.0.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/pg": "8.23.1",
+    "@types/web-push": "3.6.4",
+    "drizzle-kit": "0.31.11"
+  }
+}

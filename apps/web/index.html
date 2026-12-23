@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Plumb</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      name="description"
+      content="Charts, markets, derivatives and portfolio in one fast workspace. Open source."
+    />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#0f1011" />
+    <link rel="icon" href="/icons/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="preload" href="/src/assets/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <script src="/boot.js"></script>
+    <script type="module" src="/src/main.tsx"></script>
+  </head>
+  <body>
+    <div id="root">
+      <!-- The frame of the app while its code loads. The app replaces it. -->
+      <div class="boot">
+        <svg aria-hidden="true" width="28" height="34" viewBox="0 0 28 34">
+          <g class="plumb-swing">
+            <path d="M14 0v20" stroke="var(--line-strong)" />
+            <path d="M10.5 18h7v6l-3.5 7-3.5-7z" fill="var(--ink-2)" />
+          </g>
+        </svg>
+      </div>
+    </div>
+    <noscript>Plumb needs JavaScript to draw live market data.</noscript>
+  </body>
+</html>
